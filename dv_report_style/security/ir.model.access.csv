@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_dv_report_style_system,dv.report.style system,model_dv_report_style,base.group_system,1,1,1,1
+access_dv_report_style_block_system,dv.report.style.block system,model_dv_report_style_block,base.group_system,1,1,1,1

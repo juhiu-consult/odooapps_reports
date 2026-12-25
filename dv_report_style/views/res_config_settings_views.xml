@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.report.style</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Right after the "Configure Document Layout" link -->
+            <xpath expr="//setting[@id='document_layout_setting']//button[@name='edit_external_header']/preceding-sibling::br[1]" position="before">
+                <br/>
+                <button name="%(dv_report_style.dv_report_style_action)d" string="Report-wise Document Layout"
+                        type="action" class="oe_link" icon="oi-arrow-right" groups="base.group_system"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dv_report_style.ReportStylePreview">
+        <div class="o_dv_report_preview w-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <label class="form-check mb-0">
+                    <input type="checkbox" class="form-check-input" t-on-change="onToggleGuides"/>
+                    <span class="form-check-label">Show block names</span>
+                </label>
+                <span t-if="state.loading" class="text-muted" role="status">
+                    <i class="fa fa-circle-o-notch fa-spin me-1"/>Updating preview…
+                </span>
+            </div>
+            <div t-if="state.error" class="alert alert-warning" role="alert" t-esc="state.error"/>
+            <div t-if="state.empty and !state.loading and !state.error"
+                 class="border bg-view text-muted text-center p-5">
+                Choose a report to see its preview.
+            </div>
+            <div t-ref="pages" t-att-class="{ 'opacity-50': state.loading }"/>
+            <div t-if="state.more" class="text-muted text-center">
+                <t t-esc="state.more"/> more page(s): use "Open PDF" to see them all.
+            </div>
+        </div>
+    </t>
+</templates>

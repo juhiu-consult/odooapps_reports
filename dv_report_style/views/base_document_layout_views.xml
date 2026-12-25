@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_base_document_layout" model="ir.ui.view">
+        <field name="name">base.document.layout.form.font.size</field>
+        <field name="model">base.document.layout</field>
+        <field name="inherit_id" ref="web.view_base_document_layout"/>
+        <field name="arch" type="xml">
+            <field name="font" position="after">
+                <field name="default_font_size_hint" invisible="1"/>
+                <field name="report_font_size" string="Font Size (pt)" widget="dv_font_size"
+                       options="{'placeholder_field': 'default_font_size_hint'}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HTML version of the reports -->
+    <template id="report_layout" inherit_id="web.report_layout">
+        <xpath expr="//head" position="inside">
+            <style t-if="env.context.get('dv_report_css')" t-out="env.context['dv_report_css']"/>
+        </xpath>
+    </template>
+
+    <!-- PDF: used for the content, the header and the footer -->
+    <template id="minimal_layout" inherit_id="web.minimal_layout">
+        <xpath expr="//head" position="inside">
+            <style t-if="env.context.get('dv_report_css')" t-out="env.context['dv_report_css']"/>
+            <style t-if="not subst and env.context.get('dv_report_body_css')" t-out="env.context['dv_report_body_css']"/>
+        </xpath>
+    </template>
+</odoo>

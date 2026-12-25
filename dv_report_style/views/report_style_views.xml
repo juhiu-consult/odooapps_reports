@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dv_report_style_view_list" model="ir.ui.view">
+        <field name="name">dv.report.style.list</field>
+        <field name="model">dv.report.style</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="report_id"/>
+                <field name="report_model" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" placeholder="All companies"/>
+                <field name="font_family"/>
+                <field name="default_body_hint" column_invisible="1"/>
+                <field name="default_table_hint" column_invisible="1"/>
+                <field name="body_font_size" widget="dv_font_size" options="{'placeholder_field': 'default_body_hint'}"/>
+                <field name="table_font_size" optional="show" widget="dv_font_size" options="{'placeholder_field': 'default_table_hint'}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="dv_report_style_view_form" model="ir.ui.view">
+        <field name="name">dv.report.style.form</field>
+        <field name="model">dv.report.style</field>
+        <field name="arch" type="xml">
+            <form class="o_dv_report_style_form">
+                <header>
+                    <button name="action_preview" type="object" string="Open PDF" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="default_body_hint" invisible="1"/>
+                    <field name="default_header_hint" invisible="1"/>
+                    <field name="default_footer_hint" invisible="1"/>
+                    <field name="default_title_hint" invisible="1"/>
+                    <field name="default_table_hint" invisible="1"/>
+                    <div class="row">
+                    <div class="col-12 col-lg-7">
+                    <group>
+                        <group>
+                            <field name="report_id" options="{'no_create': True}"/>
+                            <field name="report_model" groups="base.group_no_one"/>
+                            <field name="report_model" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" placeholder="All companies"
+                                   options="{'no_create': True}"/>
+                            <field name="preview_res_id" widget="many2one_reference" placeholder="Most recent document"
+                                   options="{'no_create': True}" invisible="not report_model"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fonts" name="fonts">
+                            <p class="text-muted">Leave the font or a size empty to keep the default.</p>
+                            <group>
+                                <group>
+                                    <field name="font_family" placeholder="Company font"/>
+                                    <field name="body_font_size" widget="dv_font_size" options="{'placeholder_field': 'default_body_hint'}"/>
+                                    <field name="title_font_size" widget="dv_font_size" options="{'placeholder_field': 'default_title_hint'}"/>
+                                </group>
+                                <group>
+                                    <field name="table_font_size" widget="dv_font_size" options="{'placeholder_field': 'default_table_hint'}"/>
+                                    <field name="header_font_size" widget="dv_font_size" options="{'placeholder_field': 'default_header_hint'}"/>
+                                    <field name="footer_font_size" widget="dv_font_size" options="{'placeholder_field': 'default_footer_hint'}"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Header &amp; Footer Space" name="space">
+                            <p class="text-muted">Use this when the header or footer overlaps the content.</p>
+                            <group>
+                                <group>
+                                    <field name="custom_space"/>
+                                    <field name="header_offset" invisible="not custom_space"/>
+                                    <field name="header_space" invisible="not custom_space"/>
+                                    <field name="footer_space" invisible="not custom_space"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Block Positions" name="blocks">
+                            <p class="text-muted">
+                                "Space" pushes the following content down, so nothing overlaps.
+                                "Move" shifts only the block itself. Tick "Show block names" above the preview to find a block.
+                            </p>
+                            <field name="block_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="block"/>
+                                    <field name="selector" required="block == 'custom'" readonly="block != 'custom'"/>
+                                    <field name="space_above"/>
+                                    <field name="space_below"/>
+                                    <field name="move_x"/>
+                                    <field name="move_y"/>
+                                    <field name="width" optional="hide"/>
+                                    <field name="align" optional="hide"/>
+                                    <field name="font_size" optional="hide" widget="dv_font_size"/>
+                                    <field name="hidden"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    </div>
+                    <div class="col-12 col-lg-5">
+                        <widget name="dv_report_style_preview"/>
+                    </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dv_report_style_view_search" model="ir.ui.view">
+        <field name="name">dv.report.style.search</field>
+        <field name="model">dv.report.style</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="report_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="dv_report_style_action" model="ir.actions.act_window">
+        <field name="name">Report Styles</field>
+        <field name="path">report-styles</field>
+        <field name="res_model">dv.report.style</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Style your first report</p>
+            <p>Choose a report, then set its fonts, header space and block positions.</p>
+        </field>
+    </record>
+</odoo>

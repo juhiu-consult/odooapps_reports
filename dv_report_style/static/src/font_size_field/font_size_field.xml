@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dv_report_style.FontSizeField" t-inherit="web.FloatField" t-inherit-mode="primary">
+        <xpath expr="//span" position="replace">
+            <span t-if="props.readonly" t-att-class="{ 'text-muted': !value }" t-esc="formattedValue or hint"/>
+        </xpath>
+        <xpath expr="//input" position="attributes">
+            <attribute name="t-att-placeholder">hint</attribute>
+        </xpath>
+    </t>
+</templates>

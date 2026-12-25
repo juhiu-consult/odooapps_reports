@@ -1,0 +1,17 @@
+.o_dv_report_style_form {
+    .o_form_sheet_bg > .o_form_sheet {
+        max-width: 100%;
+    }
+
+    .o_widget_dv_report_style_preview {
+        display: block;
+        width: 100%;
+    }
+
+    @include media-breakpoint-up(lg) {
+        .o_dv_report_preview {
+            position: sticky;
+            top: map-get($spacers, 3);
+        }
+    }
+}
