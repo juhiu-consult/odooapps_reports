@@ -6,8 +6,8 @@
     "version": "19.0.1.6.0",
     "category": "Technical",
     "summary": "Set the font, font sizes, header space and block positions of each PDF report without code",
-    "author": "Dvija Technologies",
-    "website": "https://dvijatechnologies.com/",
+    "author": "ERP Solution",
+    "support": "upadhyayjuhi93@gmail.com",
     "license": "OPL-1",
     "depends": ["base_setup"],
     "data": [
